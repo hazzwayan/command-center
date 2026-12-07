@@ -1,0 +1,803 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Sembunyikan scrollbar di seluruh elemen web tanpa mematikan fungsi scroll */
+html,
+body,
+* {
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Opera */
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Utilitas pendukung scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* ======================================================== */
+/* RAYCAST DUAL-THEME (DARK & LIGHT) DESIGN TOKENS          */
+/* ======================================================== */
+
+:root {
+  --raycast-bg: #F8FAFC;
+  --raycast-surface: #FFFFFF;
+  --raycast-surface-elevated: #F1F5F9;
+  --raycast-surface-glass: rgba(255, 255, 255, 0.85);
+  --raycast-border: rgba(0, 0, 0, 0.08);
+  --raycast-border-hover: rgba(0, 0, 0, 0.15);
+  --raycast-border-active: rgba(0, 0, 0, 0.22);
+  --raycast-red: #FF6363;
+  --raycast-emerald: #10B981;
+}
+
+.dark {
+  --raycast-bg: #0B0C0E;
+  --raycast-surface: #12141A;
+  --raycast-surface-elevated: #181A22;
+  --raycast-surface-glass: rgba(18, 20, 26, 0.72);
+  --raycast-border: rgba(255, 255, 255, 0.08);
+  --raycast-border-hover: rgba(255, 255, 255, 0.16);
+  --raycast-border-active: rgba(255, 255, 255, 0.24);
+  --raycast-red: #FF6363;
+  --raycast-emerald: #10B981;
+}
+
+/* Base Body with Ambient Glow */
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark Mode Panels */
+.dark .raycast-glass {
+  background: rgba(18, 20, 26, 0.65);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 16px 36px -12px rgba(0, 0, 0, 0.6);
+}
+
+.dark .raycast-glass-elevated {
+  background: rgba(24, 26, 34, 0.82);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 24px 48px -12px rgba(0, 0, 0, 0.75);
+}
+
+.dark .raycast-card {
+  background: rgba(18, 20, 26, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 8px 24px -6px rgba(0, 0, 0, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .raycast-card:hover {
+  background: rgba(24, 26, 34, 0.75);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09), 0 16px 36px -8px rgba(0, 0, 0, 0.55);
+  transform: translateY(-1.5px);
+}
+
+.dark .raycast-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: #A1A1AA;
+  box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  user-select: none;
+}
+
+.dark .raycast-ambient-bg {
+  background-color: #0B0C0E;
+  background-image:
+    radial-gradient(circle 800px at 50% -120px, rgba(255, 99, 99, 0.06), transparent 70%),
+    radial-gradient(circle 600px at 90% 85%, rgba(16, 185, 129, 0.035), transparent 70%),
+    radial-gradient(circle 500px at 10% 40%, rgba(139, 92, 246, 0.03), transparent 70%);
+}
+
+.dark .raycast-nav-active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ======================================================== */
+/* LIGHT MODE STYLING & TOKENS                              */
+/* ======================================================== */
+
+html:not(.dark) .raycast-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+html:not(.dark) .raycast-glass-elevated {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1), inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+html:not(.dark) .raycast-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease-out;
+  transform: translateZ(0);
+}
+
+html:not(.dark) .raycast-card:hover {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+html:not(.dark) .raycast-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+  box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  user-select: none;
+}
+
+html:not(.dark) .raycast-ambient-bg {
+  background-color: #F8FAFC;
+  background-image:
+    radial-gradient(circle 800px at 50% -120px, rgba(255, 99, 99, 0.05), transparent 70%),
+    radial-gradient(circle 600px at 90% 85%, rgba(16, 185, 129, 0.04), transparent 70%),
+    radial-gradient(circle 500px at 10% 40%, rgba(99, 102, 241, 0.035), transparent 70%);
+}
+
+html:not(.dark) .raycast-nav-active {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+/* Light mode dark-hex surfaces converted to crisp white cards */
+html:not(.dark) [class*="bg-[#090A0E]"],
+html:not(.dark) [class*="bg-[#0A0C10]"],
+html:not(.dark) [class*="bg-[#0A0C13]"],
+html:not(.dark) [class*="bg-[#0B0C0E]"],
+html:not(.dark) [class*="bg-[#0B0C10]"],
+html:not(.dark) [class*="bg-[#0B0D15]"],
+html:not(.dark) [class*="bg-[#0E1015]"],
+html:not(.dark) [class*="bg-[#0E1018]"],
+html:not(.dark) [class*="bg-[#0F1117]"],
+html:not(.dark) [class*="bg-[#101218]"],
+html:not(.dark) [class*="bg-[#12141A]"],
+html:not(.dark) [class*="bg-[#12141c]"],
+html:not(.dark) [class*="bg-[#12141F]"],
+html:not(.dark) [class*="bg-[#14161F]"],
+html:not(.dark) [class*="bg-[#141620]"],
+html:not(.dark) [class*="bg-[#151821]"],
+html:not(.dark) [class*="bg-[#16131A]"],
+html:not(.dark) [class*="bg-[#161822]"],
+html:not(.dark) [class*="bg-[#171822]"],
+html:not(.dark) [class*="bg-[#18151F]"],
+html:not(.dark) [class*="bg-[#181A22]"],
+html:not(.dark) [class*="bg-[#1A1D26]"],
+html:not(.dark) [class*="bg-[#1C1215]"],
+html:not(.dark) [class*="bg-[#1C1620]"],
+html:not(.dark) [class*="bg-[#1E1928]"],
+html:not(.dark) [class*="bg-[#1E202B]"],
+html:not(.dark) [class*="bg-[#241418]"] {
+  background-color: #FFFFFF !important;
+  color: #0F172A;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Light mode card shadow normalization (replace heavy black dark mode shadows) */
+html:not(.dark) [class*="shadow-[0_16px_40px"],
+html:not(.dark) [class*="shadow-[inset_0_1px_0_0_rgba(255,255,255"] {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Light mode subtle backgrounds and pills */
+html:not(.dark) [class*="bg-white/[0.02]"],
+html:not(.dark) [class*="bg-white/[0.03]"],
+html:not(.dark) [class*="bg-white/[0.04]"],
+html:not(.dark) [class*="bg-white/[0.05]"],
+html:not(.dark) [class*="bg-white/[0.06]"],
+html:not(.dark) [class*="bg-white/[0.08]"],
+html:not(.dark) [class*="bg-white/[0.1]"] {
+  background-color: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+}
+
+html:not(.dark) [class*="hover:bg-white/[0.04]"]:hover,
+html:not(.dark) [class*="hover:bg-white/[0.06]"]:hover,
+html:not(.dark) [class*="hover:bg-white/[0.08]"]:hover,
+html:not(.dark) [class*="hover:bg-white/[0.1]"]:hover,
+html:not(.dark) [class*="hover:bg-white/[0.15]"]:hover {
+  background-color: #E2E8F0 !important;
+}
+
+/* Light mode borders */
+html:not(.dark) [class*="border-white/"] {
+  border-color: #E2E8F0 !important;
+}
+
+/* Light mode high-contrast text rules */
+html:not(.dark) .text-white,
+html.light .text-white {
+  color: #0F172A !important;
+}
+
+html:not(.dark) [class*="text-white/"],
+html.light [class*="text-white/"] {
+  color: #1E293B !important;
+}
+
+html:not(.dark) .hover\:text-white:hover,
+html.light .hover\:text-white:hover,
+html:not(.dark) .hover\:text-zinc-100:hover,
+html.light .hover\:text-zinc-100:hover,
+html:not(.dark) .hover\:text-zinc-200:hover,
+html.light .hover\:text-zinc-200:hover,
+html:not(.dark) .group:hover .group-hover\:text-white,
+html.light .group:hover .group-hover\:text-white,
+html:not(.dark) .group:hover .group-hover\:text-zinc-100,
+html.light .group:hover .group-hover\:text-zinc-100,
+html:not(.dark) .group:hover .group-hover\:text-zinc-200,
+html.light .group:hover .group-hover\:text-zinc-200 {
+  color: #0F172A !important;
+}
+
+html:not(.dark) .text-zinc-100 {
+  color: #0F172A !important;
+}
+
+html:not(.dark) .text-zinc-200 {
+  color: #1E293B !important;
+}
+
+html:not(.dark) .text-zinc-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .text-zinc-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-zinc-500 {
+  color: #64748B !important;
+}
+
+html:not(.dark) .text-zinc-600 {
+  color: #94A3B8 !important;
+}
+
+/* Accessible high-contrast pastel colors on light backgrounds */
+html:not(.dark) .text-emerald-200,
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html:not(.dark) .text-amber-200,
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-400 {
+  color: #B45309 !important;
+}
+
+html:not(.dark) .text-yellow-300,
+html:not(.dark) .text-yellow-400 {
+  color: #A16207 !important;
+}
+
+html:not(.dark) .text-indigo-200,
+html:not(.dark) .text-indigo-300,
+html:not(.dark) .text-indigo-400 {
+  color: #4338CA !important;
+}
+
+html:not(.dark) .text-purple-200,
+html:not(.dark) .text-purple-300,
+html:not(.dark) .text-purple-400 {
+  color: #6D28D9 !important;
+}
+
+html:not(.dark) .text-rose-200,
+html:not(.dark) .text-rose-300,
+html:not(.dark) .text-rose-400 {
+  color: #BE123C !important;
+}
+
+html:not(.dark) .text-red-400 {
+  color: #B91C1C !important;
+}
+
+html:not(.dark) .text-sky-200,
+html:not(.dark) .text-sky-300,
+html:not(.dark) .text-sky-400,
+html:not(.dark) .text-blue-300,
+html:not(.dark) .text-blue-400 {
+  color: #0369A1 !important;
+}
+
+html:not(.dark) .text-teal-200,
+html:not(.dark) .text-teal-300,
+html:not(.dark) .text-teal-400,
+html:not(.dark) .text-cyan-200,
+html:not(.dark) .text-cyan-300,
+html:not(.dark) .text-cyan-400 {
+  color: #0F766E !important;
+}
+
+/* Light mode badge backgrounds with sufficient contrast */
+html:not(.dark) [class*="bg-emerald-500/10"],
+html:not(.dark) [class*="bg-emerald-500/15"],
+html:not(.dark) [class*="bg-emerald-500/20"],
+html:not(.dark) [class*="bg-emerald-950/20"] {
+  background-color: #ECFDF5 !important;
+  border-color: #A7F3D0 !important;
+}
+
+html:not(.dark) [class*="bg-amber-500/10"],
+html:not(.dark) [class*="bg-amber-500/15"],
+html:not(.dark) [class*="bg-amber-500/20"],
+html:not(.dark) [class*="bg-amber-950/20"],
+html:not(.dark) [class*="bg-yellow-500/10"],
+html:not(.dark) [class*="bg-yellow-500/15"],
+html:not(.dark) [class*="bg-yellow-500/20"] {
+  background-color: #FFFBEB !important;
+  border-color: #FDE68A !important;
+}
+
+html:not(.dark) [class*="bg-indigo-500/10"],
+html:not(.dark) [class*="bg-indigo-500/15"],
+html:not(.dark) [class*="bg-indigo-500/20"] {
+  background-color: #EEF2FF !important;
+  border-color: #C7D2FE !important;
+}
+
+html:not(.dark) [class*="bg-purple-500/10"],
+html:not(.dark) [class*="bg-purple-500/15"],
+html:not(.dark) [class*="bg-purple-500/20"] {
+  background-color: #FAF5FF !important;
+  border-color: #E9D5FF !important;
+}
+
+html:not(.dark) [class*="bg-rose-500/10"],
+html:not(.dark) [class*="bg-rose-500/15"],
+html:not(.dark) [class*="bg-rose-500/20"] {
+  background-color: #FFF1F2 !important;
+  border-color: #FECDD3 !important;
+}
+
+html:not(.dark) [class*="bg-sky-500/10"],
+html:not(.dark) [class*="bg-sky-500/15"],
+html:not(.dark) [class*="bg-sky-500/20"],
+html:not(.dark) [class*="bg-blue-500/10"] {
+  background-color: #F0F9FF !important;
+  border-color: #BAE6FD !important;
+}
+
+/* Protect solid buttons & badges: text and SVG icons must remain pure white */
+html:not(.dark) button.btn-primary-red,
+html:not(.dark) button.btn-primary-red *,
+html:not(.dark) button[class*="from-[#FF6363]"],
+html:not(.dark) button[class*="from-[#FF6363]"] *,
+html:not(.dark) button[class*="bg-[#FF6363]"],
+html:not(.dark) button[class*="bg-[#FF6363]"] *,
+html:not(.dark) button[class*="bg-emerald-600"],
+html:not(.dark) button[class*="bg-emerald-600"] *,
+html:not(.dark) button[class*="bg-emerald-500"],
+html:not(.dark) button[class*="bg-emerald-500"] *,
+html:not(.dark) button[class*="bg-rose-600"],
+html:not(.dark) button[class*="bg-rose-600"] *,
+html:not(.dark) button[class*="bg-rose-500"],
+html:not(.dark) button[class*="bg-rose-500"] *,
+html:not(.dark) button[class*="bg-purple-600"],
+html:not(.dark) button[class*="bg-purple-600"] *,
+html:not(.dark) button[class*="bg-blue-600"],
+html:not(.dark) button[class*="bg-blue-600"] *,
+html:not(.dark) button[class*="bg-indigo-600"],
+html:not(.dark) button[class*="bg-indigo-600"] *,
+html:not(.dark) button[class*="bg-amber-600"],
+html:not(.dark) button[class*="bg-amber-600"] *,
+html:not(.dark) button[class*="bg-slate-900"],
+html:not(.dark) button[class*="bg-slate-900"] *,
+html:not(.dark) button[class*="bg-slate-800"],
+html:not(.dark) button[class*="bg-slate-800"] *,
+html:not(.dark) button[class*="bg-gradient-"],
+html:not(.dark) button[class*="bg-gradient-"] *,
+html:not(.dark) a[class*="bg-gradient-"],
+html:not(.dark) a[class*="bg-gradient-"] * {
+  color: #FFFFFF !important;
+}
+
+/* Light mode form inputs & controls */
+html:not(.dark) input:not([type="checkbox"]):not([type="radio"]),
+html:not(.dark) textarea,
+html:not(.dark) select {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* Light mode modals backdrop */
+html:not(.dark) .bg-black\/80,
+html:not(.dark) .bg-black\/70,
+html:not(.dark) .bg-black\/60 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+/* Mode Mimbar (Teleprompter Fullscreen Reader) in Light Mode */
+html:not(.dark) .fixed.inset-0.z-50.bg-black\/95 {
+  background-color: #F8FAFC !important;
+}
+
+html:not(.dark) .fixed.inset-0.z-50.bg-black\/95 header {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+
+html:not(.dark) .fixed.inset-0.z-50.bg-black\/95 header h2 {
+  color: #0F172A !important;
+}
+
+html:not(.dark) .fixed.inset-0.z-50.bg-black\/95 h1 {
+  color: #0F172A !important;
+}
+
+html:not(.dark) .fixed.inset-0.z-50.bg-black\/95 section {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+}
+
+html:not(.dark) .fixed.inset-0.z-50.bg-black\/95 .font-serif {
+  color: #0F172A !important;
+}
+
+html:not(.dark) .fixed.inset-0.z-50.bg-black\/95 p {
+  color: #1E293B !important;
+}
+
+/* ======================================================== */
+/* HIGH CONTRAST MODE (SUNLIGHT & OUTDOOR READABILITY)      */
+/* ======================================================== */
+
+/* Force pure pitch black text & bold weights */
+html.high-contrast:not(.dark) .text-white,
+html.high-contrast:not(.dark) [class*="text-white/"],
+html.high-contrast:not(.dark) .text-zinc-100,
+html.high-contrast:not(.dark) .text-zinc-200,
+html.high-contrast:not(.dark) .text-zinc-300,
+html.high-contrast:not(.dark) .text-zinc-400,
+html.high-contrast:not(.dark) .text-zinc-500,
+html.high-contrast:not(.dark) .text-zinc-600,
+html.high-contrast:not(.dark) .text-slate-900,
+html.high-contrast:not(.dark) .text-slate-800,
+html.high-contrast:not(.dark) .text-slate-700,
+html.high-contrast:not(.dark) .text-slate-600,
+html.high-contrast:not(.dark) .text-slate-500,
+html.high-contrast:not(.dark) p:not(button *):not(a *),
+html.high-contrast:not(.dark) span:not(button *):not(a *):not([class*="text-emerald-"]):not([class*="text-amber-"]):not([class*="text-rose-"]):not([class*="text-purple-"]):not([class*="text-sky-"]):not([class*="text-yellow-"]):not([class*="text-indigo-"]):not([class*="text-teal-"]):not([class*="text-blue-"]):not([class*="text-cyan-"]),
+html.high-contrast:not(.dark) h1,
+html.high-contrast:not(.dark) h2,
+html.high-contrast:not(.dark) h3,
+html.high-contrast:not(.dark) h4,
+html.high-contrast:not(.dark) h5,
+html.high-contrast:not(.dark) h6,
+html.high-contrast:not(.dark) td,
+html.high-contrast:not(.dark) th,
+html.high-contrast:not(.dark) li,
+html.high-contrast:not(.dark) label {
+  color: #000000 !important;
+  font-weight: 600 !important;
+}
+
+html.high-contrast:not(.dark) h1,
+html.high-contrast:not(.dark) h2,
+html.high-contrast:not(.dark) h3,
+html.high-contrast:not(.dark) .font-bold,
+html.high-contrast:not(.dark) .font-extrabold {
+  font-weight: 800 !important;
+}
+
+/* Thicker high-contrast borders for cards and containers */
+html.high-contrast:not(.dark) [class*="bg-[#090A0E]"],
+html.high-contrast:not(.dark) [class*="bg-[#0A0C10]"],
+html.high-contrast:not(.dark) [class*="bg-[#0A0C13]"],
+html.high-contrast:not(.dark) [class*="bg-[#0B0C0E]"],
+html.high-contrast:not(.dark) [class*="bg-[#0B0C10]"],
+html.high-contrast:not(.dark) [class*="bg-[#0B0D15]"],
+html.high-contrast:not(.dark) [class*="bg-[#0E1015]"],
+html.high-contrast:not(.dark) [class*="bg-[#0E1018]"],
+html.high-contrast:not(.dark) [class*="bg-[#0F1117]"],
+html.high-contrast:not(.dark) [class*="bg-[#101218]"],
+html.high-contrast:not(.dark) [class*="bg-[#12141A]"],
+html.high-contrast:not(.dark) [class*="bg-[#12141c]"],
+html.high-contrast:not(.dark) [class*="bg-[#12141F]"],
+html.high-contrast:not(.dark) [class*="bg-[#14161F]"],
+html.high-contrast:not(.dark) [class*="bg-[#141620]"],
+html.high-contrast:not(.dark) [class*="bg-[#151821]"],
+html.high-contrast:not(.dark) [class*="bg-[#16131A]"],
+html.high-contrast:not(.dark) [class*="bg-[#161822]"],
+html.high-contrast:not(.dark) [class*="bg-[#171822]"],
+html.high-contrast:not(.dark) [class*="bg-[#18151F]"],
+html.high-contrast:not(.dark) [class*="bg-[#181A22]"],
+html.high-contrast:not(.dark) [class*="bg-[#1A1D26]"],
+html.high-contrast:not(.dark) [class*="bg-[#1C1215]"],
+html.high-contrast:not(.dark) [class*="bg-[#1C1620]"],
+html.high-contrast:not(.dark) [class*="bg-[#1E1928]"],
+html.high-contrast:not(.dark) [class*="bg-[#1E202B]"],
+html.high-contrast:not(.dark) [class*="bg-[#241418]"],
+html.high-contrast:not(.dark) .raycast-card {
+  border: 2px solid #334155 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Thicker borders on inputs & controls in high contrast */
+html.high-contrast:not(.dark) input:not([type="checkbox"]):not([type="radio"]),
+html.high-contrast:not(.dark) textarea,
+html.high-contrast:not(.dark) select {
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+  font-weight: 600 !important;
+}
+
+html.high-contrast:not(.dark) input::placeholder,
+html.high-contrast:not(.dark) textarea::placeholder {
+  color: #475569 !important;
+  font-weight: 500 !important;
+}
+
+/* Ultra high-contrast badge colors (anti-glare in sunlight) */
+html.high-contrast:not(.dark) .text-emerald-200,
+html.high-contrast:not(.dark) .text-emerald-300,
+html.high-contrast:not(.dark) .text-emerald-400,
+html.high-contrast:not(.dark) .text-emerald-600 {
+  color: #022C22 !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast:not(.dark) .text-amber-200,
+html.high-contrast:not(.dark) .text-amber-300,
+html.high-contrast:not(.dark) .text-amber-400,
+html.high-contrast:not(.dark) .text-yellow-300,
+html.high-contrast:not(.dark) .text-yellow-400 {
+  color: #451A03 !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast:not(.dark) .text-rose-200,
+html.high-contrast:not(.dark) .text-rose-300,
+html.high-contrast:not(.dark) .text-rose-400,
+html.high-contrast:not(.dark) .text-red-400 {
+  color: #4C0519 !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast:not(.dark) .text-purple-200,
+html.high-contrast:not(.dark) .text-purple-300,
+html.high-contrast:not(.dark) .text-purple-400,
+html.high-contrast:not(.dark) .text-indigo-300,
+html.high-contrast:not(.dark) .text-indigo-400 {
+  color: #2E1065 !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast:not(.dark) .text-sky-200,
+html.high-contrast:not(.dark) .text-sky-300,
+html.high-contrast:not(.dark) .text-sky-400,
+html.high-contrast:not(.dark) .text-blue-300,
+html.high-contrast:not(.dark) .text-blue-400 {
+  color: #082F49 !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast:not(.dark) .text-teal-200,
+html.high-contrast:not(.dark) .text-teal-300,
+html.high-contrast:not(.dark) .text-teal-400,
+html.high-contrast:not(.dark) .text-cyan-300,
+html.high-contrast:not(.dark) .text-cyan-400 {
+  color: #042F2E !important;
+  font-weight: 800 !important;
+}
+
+/* Badge backgrounds in high contrast with thick borders */
+html.high-contrast:not(.dark) [class*="bg-emerald-500/"],
+html.high-contrast:not(.dark) [class*="bg-emerald-950/"] {
+  background-color: #D1FAE5 !important;
+  border: 1.5px solid #059669 !important;
+}
+
+html.high-contrast:not(.dark) [class*="bg-amber-500/"],
+html.high-contrast:not(.dark) [class*="bg-amber-950/"],
+html.high-contrast:not(.dark) [class*="bg-yellow-500/"] {
+  background-color: #FEF3C7 !important;
+  border: 1.5px solid #D97706 !important;
+}
+
+html.high-contrast:not(.dark) [class*="bg-indigo-500/"],
+html.high-contrast:not(.dark) [class*="bg-purple-500/"] {
+  background-color: #EDE9FE !important;
+  border: 1.5px solid #7C3AED !important;
+}
+
+html.high-contrast:not(.dark) [class*="bg-rose-500/"] {
+  background-color: #FFE4E6 !important;
+  border: 1.5px solid #E11D48 !important;
+}
+
+html.high-contrast:not(.dark) [class*="bg-sky-500/"],
+html.high-contrast:not(.dark) [class*="bg-blue-500/"] {
+  background-color: #E0F2FE !important;
+  border: 1.5px solid #0284C7 !important;
+}
+
+/* Sidebar navigation in high contrast */
+html.high-contrast:not(.dark) aside {
+  border-right: 2px solid #334155 !important;
+}
+
+html.high-contrast:not(.dark) aside button {
+  font-weight: 700 !important;
+}
+
+html.high-contrast:not(.dark) .raycast-nav-active {
+  border: 2px solid #000000 !important;
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* Mode Mimbar (Teleprompter Fullscreen Reader) in High Contrast */
+html.high-contrast:not(.dark) .fixed.inset-0.z-50.bg-black\/95 {
+  background-color: #FFFFFF !important;
+}
+
+html.high-contrast:not(.dark) .fixed.inset-0.z-50.bg-black\/95 header {
+  background-color: #F8FAFC !important;
+  border-bottom: 2px solid #000000 !important;
+}
+
+html.high-contrast:not(.dark) .fixed.inset-0.z-50.bg-black\/95 h1,
+html.high-contrast:not(.dark) .fixed.inset-0.z-50.bg-black\/95 h2,
+html.high-contrast:not(.dark) .fixed.inset-0.z-50.bg-black\/95 .font-serif,
+html.high-contrast:not(.dark) .fixed.inset-0.z-50.bg-black\/95 p {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+html.high-contrast:not(.dark) .fixed.inset-0.z-50.bg-black\/95 section {
+  border: 2px solid #000000 !important;
+}
+
+/* Transitions & Motion Design */
+@keyframes viewEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: viewEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes tabEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-transition {
+  animation: tabEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-enter {
+  animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes backdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.backdrop-enter {
+  animation: backdropFadeIn 0.2s ease-out forwards;
+}
+
+/* Button & Interactive Spring (Optimized for Sub-50ms INP) */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+  transition: background-color 0.12s ease-out,
+              border-color 0.12s ease-out,
+              color 0.12s ease-out,
+              opacity 0.12s ease-out;
+  transform: translateZ(0); /* Hardware accelerated compositor layer */
+}
+
+button:active:not([disabled]) {
+  transform: translateZ(0) scale(0.985);
+}
+
+/* Fast Checkbox / Radio - zero transition delay for instant pointer feedback */
+input[type="checkbox"],
+input[type="radio"] {
+  touch-action: manipulation;
+  cursor: pointer;
+  transform: translateZ(0);
+}
+
+/* Multi-column Google Keep-style Masonry Cards */
+.break-inside-avoid {
+  break-inside: avoid !important;
+  -webkit-column-break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}

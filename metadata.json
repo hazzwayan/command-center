@@ -1,0 +1,8 @@
+{
+  "name": "Command Center Pribadi",
+  "description": "Personal Command Center terpadu untuk Task, Jadwal Kajian Mudir, Jadwal Pelajaran, Notes, Projects, Kalender, dan Goals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
